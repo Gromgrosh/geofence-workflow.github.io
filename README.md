@@ -1,82 +1,54 @@
-# Geofence Workflow Guide — Publish Bundle
+# Geofence User Guide — Publish Bundle
 
-Self-contained multi-language guide (EN · PT · ES · FR · JA) documenting how to add single and batch geofences in the Lightmetrics RideView Fleet Portal.
+Self-contained, multi-locale customer-facing guide for adding and managing geofences in the Lightmetrics RIDEVIEW Fleet Portal.
 
-Generated on **2026-04-23** from `geofence-workflow/draft-v1.html`.
+Generated **2026-05-07** from `geofence-user-guide/draft-v1.html`.
 
 ---
 
-## Contents
+## What's in this build
+
+- **10 locales** (toggle via the language dropdown in the header — selection persists in `localStorage`):
+  en-US (primary) · en-GB · es-ES · es-419 · fr-FR · fr-CA · pt-PT · pt-BR · ja-JP · ko-KR
+- **6 stages + troubleshooting** following the LightMetrics process-workflow pattern:
+  - Stage 0 — Before you start
+  - Stage 1 — Bulk Import (up to 500 geofences from a CSV / KML / GeoJSON file)
+  - Stage 2 — Find the location
+  - Stage 3 — Draw the boundary (Square · Circle · Draw)
+  - Stage 4 — Name and save
+  - Stage 5 — Geofence Settings (color & alert behaviour, including the buffer-zone explainer)
+  - Stage 6 — Troubleshooting (4 common errors)
+
+## File layout
 
 ```
-geofence-workflow-publish/
-├── index.html                (225 KB, 2,503 lines — CSS + JS inlined)
-└── assets/                   (9 MB total)
-    ├── brand_lightmetrics-logo.webp     (header logo)
-    ├── stg1_0…stg6_3*.png               (16 stage screenshots)
-    └── exc1…exc3*.png                   (3 exception screenshots)
+geofence-workflow.github.io/
+├── index.html               (~436 KB — all CSS, JS, and 10-locale content inlined)
+├── assets/
+│   ├── brand/
+│   │   ├── brand_lightmetrics-logo.webp   (header logo)
+│   │   └── brand_rideview-logo.svg
+│   ├── stg0_0…stg5_3*.png                 (26 stage screenshots)
+│   └── exc_*.png                          (5 exception/error screenshots)
+└── README.md
 ```
 
-**20 files total.** Nothing else is required — the HTML has its CSS and JavaScript inlined and pulls fonts from Google Fonts (optional; gracefully falls back to system fonts if offline).
+**33 files total.** Self-contained — no external CSS, no JS bundle, no font CDN required. Inter font falls back to system sans-serif if Google Fonts is blocked.
 
----
+## Source-of-truth
 
-## How to host
+The HTML is generated from per-locale Markdown files (`final_content.md` + `final_content_<locale>.md`) and an `image-manifest.json` describing every screenshot's section and alt text. Regeneration:
 
-Pick whichever path matches the rollout:
-
-### Static file host (GitHub Pages, S3+CloudFront, Netlify, Vercel, etc.)
-
-Drop the entire folder at the document root. `index.html` is the entry point, so deploying to `geofence-guide.example.com/` will serve the page at `/`.
-
-### Internal share drive / email handoff
-
-Zip the folder and share it. Anyone who opens `index.html` in a modern browser will see the full guide. The `assets/` folder must stay alongside `index.html`.
-
-### Offline / no-network
-
-- The Google Fonts link (Inter + Noto Sans JP) is optional — the site remains readable without it using system sans-serif.
-- If a fully offline build is required, replace the `<link rel="stylesheet" href="https://fonts.googleapis.com/...">` in `index.html` with locally hosted `@font-face` rules.
-
----
-
-## Browser support
-
-Tested in recent Chrome, Safari, Firefox, Edge. Uses modern CSS (`clamp()`, flexbox, CSS custom properties) — IE11 is not supported.
-
-- Desktop (≥ 1200px) — sidebar pinned left, scroll progress bar under the header.
-- Tablet (640–1199px) — sidebar slides in from the right on hamburger click.
-- Mobile (< 640px) — same slide-in sidebar, fluid typography scales down.
-
----
-
-## Language switching
-
-The language selector sits in the header. Selection persists via `localStorage` under the key `geofence-guide-lang`.
-
-Supported locales:
-
-| Code | Language |
-|------|----------|
-| `en` | English (default) |
-| `pt` | Português |
-| `es` | Español |
-| `fr` | Français |
-| `ja` | 日本語 |
-
----
-
-## Changelog
-
-- **2026-04-23** — v1.0 publish: Stage 2 rebuilt with location search + Create Geofence flow; Stage 3/4 corrected for pre-placed shape + node-based editing; Stage 5 rewritten with settings profile context (visual, alerting, device config overrides); Exception 3 replaced with 4-scenario guardrails table; single-column image layout; RideView Geofence Workflow branding.
-
----
-
-## File integrity
-
-SHA-256 checksum of `index.html` (optional verification):
-
-```sh
-cd geofence-workflow-publish
-shasum -a 256 index.html
 ```
+python3 build.py   # in the geofence-user-guide/ project folder
+```
+
+To update content, edit the Markdown source — never edit `index.html` directly.
+
+## Hosting
+
+Deployed via the repository's default Pages source. Open `index.html` locally for an offline preview; the relative `./assets/...` paths work in both contexts.
+
+## Source project
+
+`Projects/Lightmetrics/geofence-user-guide/` in the [claude-workspace](https://github.com/Gromgrosh/claude-workspace) repo (private). Process and structure follow the `web-document-generator` skill's 8-phase workflow.
